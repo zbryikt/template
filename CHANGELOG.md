@@ -21,6 +21,12 @@
  - bug fix: `include @/ldview/dist/index.pug` -> `@/ldview/index.pug` in `src/pug/index.pug`
    and `src/pug/dir/extend.pug`. ldview moved `index.pug` to its package root, so those
    two pages had been failing to build ( `Cannot find module 'ldview/dist/index.pug'` ).
+ - add `npm run release` ( `script/release.sh` ): npm publish, then the bare `vX.Y.Z` tag
+   and the github release, notes read from this file's matching section. it refuses to
+   run on a dirty tree, off master, out of sync with origin, or without a changelog
+   section for the version in package.json, and skips whichever halves are already done
+   so a half-finished run can just be repeated. 2.3.46, 2.4.3 and 2.5.0 each reached npm
+   with no tag and no github release, which is the failure this closes.
 
 
 ## v2.5.0

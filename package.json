@@ -18,7 +18,8 @@
     "npm": ">=6.4.1"
   },
   "scripts": {
-    "start": "./bin/cli.js -o true"
+    "start": "./bin/cli.js -o true",
+    "release": "./script/release.sh"
   },
   "dependencies": {
     "@plotdb/colors": "^0.0.3",
