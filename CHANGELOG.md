@@ -1,5 +1,28 @@
 # Change Log
 
+## v2.6.0
+
+ - upgrade srcbuild ^0.1.4 -> ^0.1.14. 0.1.14 is what brings the intl pages back on a
+   cold start, so `static/intl/` is regenerated on a plain `npm start` again instead of
+   only after something changes on disk - the committed ones had been stale since 2022.
+ - upgrade dependencies to fix vulnerabilities: 19 advisories ( 2 critical, 7 high )
+   down to 9 ( 5 moderate, 4 low ).
+   - i18next ^19.8.3 -> ^26.7.2, i18next-fs-backend ^2.7.4, i18next-http-middleware
+     ^3.11.2. rendered output is unchanged - every page here, `static/intl/<lng>/`
+     variants included, comes out byte for byte identical under 19.9.2, 26.7.2 and
+     27.2.13, and `Accept-Language` detection resolves the same.
+   - the srcbuild upgrade also drops the `css -> source-map-resolve ->
+     decode-uri-component` chain that stylus 0.55 pulled in.
+   - express 4.22.3 and the rest via `npm audit fix` ( lock only ): proxy-addr,
+     shell-quote, body-parser, qs, brace-expansion, js-yaml, pbkdf2.
+   - what is left all arrives through srcbuild's browserify / stylus / elliptic chains
+     and has no fixed version upstream yet. do not run `npm audit fix --force` here: it
+     proposes downgrading srcbuild to 0.1.10, which walks the above back.
+ - bug fix: `include @/ldview/dist/index.pug` -> `@/ldview/index.pug` in `src/pug/index.pug`
+   and `src/pug/dir/extend.pug`. ldview moved `index.pug` to its package root, so those
+   two pages had been failing to build ( `Cannot find module 'ldview/dist/index.pug'` ).
+
+
 ## v2.5.0
 
  - upgrade srcbuild - bump version since it's a crucial part of @zbryikt/template
