@@ -1,5 +1,14 @@
 # Change Log
 
+## master
+
+ - tweaks:
+   - remove orphan `bin/lib/watch.js`. the watcher moved into srcbuild long ago; nothing
+     has required this file since, and it still refers to modules ( PugTree, StylusTree,
+     aux, bundle ) that no longer exist here.
+   - `engines.node` `>=10.14.1` -> `>=22`, and drop `engines.npm`. node 18 and 20 are
+     both out of maintenance, and srcbuild now declares the same floor.
+
 ## v2.6.0
 
  - upgrade srcbuild ^0.1.4 -> ^0.1.14. 0.1.14 is what brings the intl pages back on a
