@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@plotdb/colors": "^0.0.3",
-    "@plotdb/srcbuild": "^0.1.14",
+    "@plotdb/srcbuild": "^0.1.15",
     "chokidar": "^3.6.0",
     "express": "^4.16.4",
     "fs-extra": "^8.0.0",

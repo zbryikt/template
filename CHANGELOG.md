@@ -3,6 +3,11 @@
 ## master
 
  - tweaks:
+   - upgrade srcbuild `^0.1.14` -> `^0.1.15`. 0.1.15 fixes the view engine not following a
+     symlink swap: a deploy that points `.view` at `.release/<id>/` and swaps the link kept
+     serving the previous release's pages until the server was restarted. the declared range
+     already resolved it, but the lock pinned 0.1.14, so anyone running `npm ci` still got
+     the broken one.
    - remove orphan `bin/lib/watch.js`. the watcher moved into srcbuild long ago; nothing
      has required this file since, and it still refers to modules ( PugTree, StylusTree,
      aux, bundle ) that no longer exist here.
